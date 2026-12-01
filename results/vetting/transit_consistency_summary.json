@@ -1,0 +1,16 @@
+{
+  "349376399": {
+    "n_transits": 58,
+    "n_sectors": 8,
+    "weighted_mean_depth_ppm": 435.1059182400394,
+    "std_depth_ppm": 444.62766715358225,
+    "chi2_per_dof": 0.6813359728259794
+  },
+  "306472525": {
+    "n_transits": 93,
+    "n_sectors": 21,
+    "weighted_mean_depth_ppm": 142.034832507382,
+    "std_depth_ppm": 318.20340438737725,
+    "chi2_per_dof": 2.000119646607247
+  }
+}
