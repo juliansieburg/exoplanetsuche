@@ -10,7 +10,7 @@ TIC_ID = "TIC 261136679"
 KNOWN_PERIOD = 6.2679  # days, Pi Men c (Huang et al. 2018)
 
 print(f"Suche TESS-Lichtkurven fuer {TIC_ID} ...")
-search = lk.search_lightcurve(TIC_ID, mission="TESS", author="SPOC")
+search = lk.search_lightcurve(TIC_ID, mission="TESS", author="SPOC", exptime=120)
 print(search)
 
 lc_collection = search.download_all()
