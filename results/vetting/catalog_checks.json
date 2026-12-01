@@ -1,0 +1,36 @@
+{
+  "349376399": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "ra": 110.232109143083,
+    "dec": -64.3996228083587,
+    "exoplanet_archive_matches": 0,
+    "exoplanet_archive_toi_matches": 0,
+    "exoplanet_archive_toi_disp": [],
+    "simbad_matches": [
+      {
+        "main_id": "TYC 8917-858-1",
+        "otype": "PM*"
+      }
+    ],
+    "vsx_matches": 0,
+    "tess_eb_matches": 0
+  },
+  "306472525": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "ra": 118.477186924671,
+    "dec": -70.3694120939392,
+    "exoplanet_archive_matches": 0,
+    "exoplanet_archive_toi_matches": 0,
+    "exoplanet_archive_toi_disp": [],
+    "simbad_matches": [
+      {
+        "main_id": "UCAC2   1564860",
+        "otype": "PM*"
+      }
+    ],
+    "vsx_matches": 0,
+    "tess_eb_matches": 0
+  }
+}
