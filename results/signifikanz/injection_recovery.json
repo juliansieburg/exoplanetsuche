@@ -1,0 +1,80 @@
+{
+  "349376399": {
+    "injections": [
+      {
+        "period_injected": 4.257655283433353,
+        "sde_recovered": 15.023781543056128,
+        "period_found": 4.25740289097179,
+        "recovered": true
+      },
+      {
+        "period_injected": 4.494191688068539,
+        "sde_recovered": 17.361867700775914,
+        "period_found": 4.494345260420688,
+        "recovered": true
+      },
+      {
+        "period_injected": 4.730728092703726,
+        "sde_recovered": 9.366840750798085,
+        "period_found": 2.9237507529150246,
+        "recovered": false
+      },
+      {
+        "period_injected": 4.967264497338912,
+        "sde_recovered": 15.465035996271316,
+        "period_found": 4.96729693664025,
+        "recovered": true
+      },
+      {
+        "period_injected": 5.203800901974098,
+        "sde_recovered": 18.323457650541403,
+        "period_found": 5.2032047507795225,
+        "recovered": true
+      }
+    ],
+    "n_recovered": 4,
+    "n_total": 5,
+    "median_sde_injected": 15.465035996271316,
+    "depth_used": 0.000419,
+    "duration_used": 0.03173416477841009
+  },
+  "306472525": {
+    "injections": [
+      {
+        "period_injected": 7.416867371725036,
+        "sde_recovered": 9.755704765614647,
+        "period_found": 5.093195695463917,
+        "recovered": false
+      },
+      {
+        "period_injected": 7.828915559043093,
+        "sde_recovered": 9.699170077185196,
+        "period_found": 5.093195695463917,
+        "recovered": false
+      },
+      {
+        "period_injected": 8.240963746361151,
+        "sde_recovered": 9.830348924564078,
+        "period_found": 5.093195695463917,
+        "recovered": false
+      },
+      {
+        "period_injected": 8.65301193367921,
+        "sde_recovered": 15.451054793147858,
+        "period_found": 8.653151242673939,
+        "recovered": true
+      },
+      {
+        "period_injected": 9.065060120997268,
+        "sde_recovered": 9.654411747901918,
+        "period_found": 5.093195695463917,
+        "recovered": false
+      }
+    ],
+    "n_recovered": 1,
+    "n_total": 5,
+    "median_sde_injected": 9.755704765614647,
+    "depth_used": 0.000113,
+    "duration_used": 0.04593110880287879
+  }
+}
