@@ -1,0 +1,34 @@
+{
+  "349376399": {
+    "rstar_rsun": 1.51799,
+    "rstar_err_rsun": 0.0844322,
+    "mstar_msun": 0.99,
+    "mstar_err_msun": 0.126062,
+    "rp_rearth_median": 3.3797394824287665,
+    "rp_rearth_16": 2.921882938990674,
+    "rp_rearth_84": 3.815006318573092,
+    "expected_max_duration_h_median": 3.958424989371152,
+    "expected_max_duration_h_16": 3.6915217055965246,
+    "expected_max_duration_h_84": 4.244967690214855,
+    "measured_duration_h": 0.7616199546818421,
+    "duration_ratio_measured_over_expected": 0.19240479653571393,
+    "implied_impact_parameter": 0.9813156445660339,
+    "duration_plausible": true
+  },
+  "306472525": {
+    "rstar_rsun": 0.476837,
+    "rstar_err_rsun": 0.0141373,
+    "mstar_msun": 0.474703,
+    "mstar_err_msun": 0.0202612,
+    "rp_rearth_median": 0.5530501879083864,
+    "rp_rearth_16": 0.47621275181054,
+    "rp_rearth_84": 0.6222227965187662,
+    "expected_max_duration_h_median": 1.9093397746342864,
+    "expected_max_duration_h_16": 1.8478045861087784,
+    "expected_max_duration_h_84": 1.9720663385962909,
+    "measured_duration_h": 1.102346611269091,
+    "duration_ratio_measured_over_expected": 0.5773443919798055,
+    "implied_impact_parameter": 0.816500736710916,
+    "duration_plausible": true
+  }
+}
