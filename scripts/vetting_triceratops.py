@@ -172,6 +172,7 @@ for tic_id, p in CANDIDATES.items():
 
     target = tr.target(
         ID=int(tic_id), sectors=sectors, mission="TESS",
+        search_radius=5,
         background_population_source="gaia",
     )
     target.calc_depths(tdepth=depth)
@@ -179,7 +180,7 @@ for tic_id, p in CANDIDATES.items():
     try:
         probs_df, fpp, nfpp = target.calc_probs(
             time=time_days, flux_0=flux_window, flux_err_0=flux_err,
-            P_orb=period, N=400_000, parallel=False, verbose=1,
+            P_orb=period, N=40_000, parallel=False, verbose=1,
         )
         print(f"  FPP = {fpp:.4f}, NFPP = {nfpp:.4f}", flush=True)
         probs_df.to_csv(f"{OUT_DIR}/tic{tic_id}/triceratops_scenario_probs.csv", index=False)
