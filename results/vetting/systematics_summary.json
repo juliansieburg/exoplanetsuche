@@ -1,0 +1,76 @@
+{
+  "349376399": {
+    "momentum_dump_fraction": 0.0,
+    "momentum_dump_flag": false,
+    "background_depth_ppm": -17725.633246897578,
+    "background_depth_err_ppm": 281307.51169072,
+    "background_correlates_with_transit": false,
+    "aperture_test": {
+      "Pipeline-Apertur": {
+        "depth_ppm": 308.9625571294219,
+        "depth_err_ppm": 105.79724936818668
+      },
+      "Kleinere Apertur": {
+        "depth_ppm": 284.97306586072744,
+        "depth_err_ppm": 111.77415932074517
+      },
+      "Groessere Apertur": {
+        "depth_ppm": 315.1606909806981,
+        "depth_err_ppm": 148.8532228032949
+      }
+    },
+    "aperture_depths_consistent": true,
+    "detrending_test": {
+      "window=401 (Standard)": {
+        "depth_ppm": 449.6144767837107,
+        "depth_err_ppm": 78.01216253244336
+      },
+      "window=801 (laenger)": {
+        "depth_ppm": 446.62807111139904,
+        "depth_err_ppm": 78.20812489120961
+      },
+      "window=151 (kuerzer)": {
+        "depth_ppm": 431.30107297129075,
+        "depth_err_ppm": 77.54588953168292
+      }
+    },
+    "detrending_depths_consistent": true
+  },
+  "306472525": {
+    "momentum_dump_fraction": 0.0,
+    "momentum_dump_flag": false,
+    "background_depth_ppm": 20226.142225396427,
+    "background_depth_err_ppm": 67458.34356618865,
+    "background_correlates_with_transit": false,
+    "aperture_test": {
+      "Pipeline-Apertur": {
+        "depth_ppm": 100.04852421263699,
+        "depth_err_ppm": 58.10485469772191
+      },
+      "Kleinere Apertur": {
+        "depth_ppm": 67.84268203174904,
+        "depth_err_ppm": 65.76907475635498
+      },
+      "Groessere Apertur": {
+        "depth_ppm": 98.67790350082117,
+        "depth_err_ppm": 73.31839933234973
+      }
+    },
+    "aperture_depths_consistent": true,
+    "detrending_test": {
+      "window=401 (Standard)": {
+        "depth_ppm": 138.27452631398617,
+        "depth_err_ppm": 25.074311421471545
+      },
+      "window=801 (laenger)": {
+        "depth_ppm": 137.41851991611043,
+        "depth_err_ppm": 25.17963126572089
+      },
+      "window=151 (kuerzer)": {
+        "depth_ppm": 108.62614570639195,
+        "depth_err_ppm": 24.951128135090812
+      }
+    },
+    "detrending_depths_consistent": true
+  }
+}
