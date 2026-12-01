@@ -1,1 +1,2 @@
 tic_id,status,n_points,period,t0,duration,depth,sde,n_transits,odd_even_mismatch,secondary_eclipse_sigma,passes_filter
+271901159,ok,73232,13.509111869556166,1423.637465175737,0.05982526517015151,0.001443336144535512,34.39544334129039,2,nan,14.585155632639312,False
