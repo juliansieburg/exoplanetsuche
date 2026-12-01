@@ -178,10 +178,14 @@ for tic_id, p in CANDIDATES.items():
     target.calc_depths(tdepth=depth)
 
     try:
-        probs_df, fpp, nfpp = target.calc_probs(
+        # Diese Version von triceratops gibt aus calc_probs() nichts zurueck
+        # (die Funktion endet mit einem bloßen "return"); die Ergebnisse
+        # werden statt dessen als Attribute auf dem target-Objekt abgelegt.
+        target.calc_probs(
             time=time_days, flux_0=flux_window, flux_err_0=flux_err,
             P_orb=period, N=40_000, parallel=False, verbose=1,
         )
+        probs_df, fpp, nfpp = target.probs, target.FPP, target.NFPP
         print(f"  FPP = {fpp:.4f}, NFPP = {nfpp:.4f}", flush=True)
         probs_df.to_csv(f"{OUT_DIR}/tic{tic_id}/triceratops_scenario_probs.csv", index=False)
         summary[tic_id] = {
