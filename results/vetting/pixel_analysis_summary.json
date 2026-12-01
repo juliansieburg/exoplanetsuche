@@ -1,0 +1,78 @@
+{
+  "349376399": {
+    "ra": 110.232109143083,
+    "dec": -64.3996228083587,
+    "tmag": 11.633,
+    "n_gaia_neighbors_2arcmin": 47,
+    "n_gaia_neighbors_1pixel": 1,
+    "closest_neighbor_arcsec": 20.145204856393843,
+    "closest_neighbor_dmag": 8.838155,
+    "dilution_fraction_within_1pixel": 0.0002914817663387291,
+    "centroid_shifts": [
+      {
+        "sector": "87",
+        "shift_arcsec": 15.795431309323801,
+        "null_median_shift_arcsec": 12.163175871159673
+      },
+      {
+        "sector": "88",
+        "shift_arcsec": 15.972333437403881,
+        "null_median_shift_arcsec": 7.248819234456704
+      },
+      {
+        "sector": "89",
+        "shift_arcsec": 24.42697553372113,
+        "null_median_shift_arcsec": 13.589148824931343
+      },
+      {
+        "sector": "90",
+        "shift_arcsec": 14.967717133897487,
+        "null_median_shift_arcsec": 13.235416609062291
+      }
+    ],
+    "max_centroid_shift_arcsec": 24.42697553372113,
+    "mean_centroid_shift_arcsec": 17.790614353586577,
+    "mean_bootstrap_noise_floor_arcsec": 11.559140134902503,
+    "n_sectors_above_noise_floor": 1,
+    "centroid_test_statistically_meaningful": false,
+    "centroid_shift_significant": false
+  },
+  "306472525": {
+    "ra": 118.477186924671,
+    "dec": -70.3694120939392,
+    "tmag": 10.1413,
+    "n_gaia_neighbors_2arcmin": 81,
+    "n_gaia_neighbors_1pixel": 2,
+    "closest_neighbor_arcsec": 11.256965885451953,
+    "closest_neighbor_dmag": 6.013590000000002,
+    "dilution_fraction_within_1pixel": 0.013608994235219643,
+    "centroid_shifts": [
+      {
+        "sector": "27",
+        "shift_arcsec": 26.743549066264304,
+        "null_median_shift_arcsec": 14.721454682167497
+      },
+      {
+        "sector": "28",
+        "shift_arcsec": 14.431317219625713,
+        "null_median_shift_arcsec": 13.418320300353443
+      },
+      {
+        "sector": "29",
+        "shift_arcsec": 4.612005724505251,
+        "null_median_shift_arcsec": 17.024354876517833
+      },
+      {
+        "sector": "30",
+        "shift_arcsec": 5.111912743711984,
+        "null_median_shift_arcsec": 20.992995885850515
+      }
+    ],
+    "max_centroid_shift_arcsec": 26.743549066264304,
+    "mean_centroid_shift_arcsec": 12.724696188526814,
+    "mean_bootstrap_noise_floor_arcsec": 16.53928143622232,
+    "n_sectors_above_noise_floor": 0,
+    "centroid_test_statistically_meaningful": false,
+    "centroid_shift_significant": false
+  }
+}
