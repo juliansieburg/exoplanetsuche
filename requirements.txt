@@ -1,0 +1,4 @@
+lightkurve
+astroquery
+transitleastsquares
+matplotlib
