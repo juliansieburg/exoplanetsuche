@@ -1,0 +1,20 @@
+{
+  "349376399": {
+    "rho_tic_gcm3": 0.39900630083947614,
+    "rho_tic_err_gcm3": 0.08375103723693836,
+    "rho_required_b0_gcm3": 59.31267394906854,
+    "ratio_b0_to_tic": 148.65097073474678,
+    "b_match": 1.002109717009456,
+    "b_max_grazing": 1.0204694894904587,
+    "explains_duration_with_plausible_b": false
+  },
+  "306472525": {
+    "rho_tic_gcm3": 6.172533084900541,
+    "rho_tic_err_gcm3": 0.6089514709825151,
+    "rho_required_b0_gcm3": 33.100505082036356,
+    "ratio_b0_to_tic": 5.362548021493466,
+    "b_match": 0.8293122785017937,
+    "b_max_grazing": 1.0106301458127347,
+    "explains_duration_with_plausible_b": true
+  }
+}
