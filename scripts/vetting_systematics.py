@@ -76,7 +76,7 @@ for tic_id, params in CANDIDATES.items():
     print(f"  Momentum Dumps: {n_transits_near_dump}/{n_transits_total} Transite "
           f"({frac_near_dump*100:.1f}%) liegen nahe an einem Desaturation Event")
     entry["momentum_dump_fraction"] = frac_near_dump
-    entry["momentum_dump_flag"] = (frac_near_dump is not None) and (frac_near_dump > 0.3)
+    entry["momentum_dump_flag"] = bool((frac_near_dump is not None) and (frac_near_dump > 0.3))
 
     # --- 2) Hintergrundfluss (SAP_BKG) phasengefaltet ---
     all_time, all_bkg = [], []
@@ -230,6 +230,15 @@ for tic_id, params in CANDIDATES.items():
     summary[tic_id] = entry
 
 with open(f"{OUT_DIR}/systematics_summary.json", "w") as f:
-    json.dump(summary, f, indent=2)
+    def _json_default(o):
+        if isinstance(o, (np.bool_,)):
+            return bool(o)
+        if isinstance(o, np.integer):
+            return int(o)
+        if isinstance(o, np.floating):
+            return float(o)
+        raise TypeError(f"Object of type {o.__class__.__name__} is not JSON serializable")
+
+    json.dump(summary, f, indent=2, default=_json_default)
 
 print("\nFertig. Zusammenfassung: results/vetting/systematics_summary.json")
