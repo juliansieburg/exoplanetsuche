@@ -20,8 +20,8 @@ OUT_DIR = "results/vetting"
 N_BINS = 60
 
 
-def binned_stats(phase, flux, n_bins):
-    bins = np.linspace(-0.5, 0.5, n_bins + 1)
+def binned_stats_range(phase, flux, lo, hi, n_bins):
+    bins = np.linspace(lo, hi, n_bins + 1)
     idx = np.digitize(phase, bins) - 1
     centers, means, sems, counts = [], [], [], []
     for i in range(n_bins):
@@ -33,6 +33,10 @@ def binned_stats(phase, flux, n_bins):
         sems.append(np.std(flux[m]) / np.sqrt(m.sum()))
         counts.append(m.sum())
     return np.array(centers), np.array(means), np.array(sems), np.array(counts)
+
+
+def binned_stats(phase, flux, n_bins):
+    return binned_stats_range(phase, flux, -0.5, 0.5, n_bins)
 
 
 def depth_from_region(phase, flux, half_width_phase):
@@ -81,11 +85,12 @@ for tic_id, params in CANDIDATES.items():
     print(f"  Even: Tiefe={d_even*1e6:.1f}+-{e_even*1e6:.1f} ppm (n_in={n_in_even})")
     print(f"  Differenz: {diff*1e6:.1f}+-{diff_err*1e6:.1f} ppm -> {sigma:.2f} sigma")
 
+    zoom_lo, zoom_hi = -6 * half_dur_phase, 6 * half_dur_phase
+    n_bins_zoom = 24
     fig, ax = plt.subplots(figsize=(9, 5))
     for label, m, color in [("Odd", is_odd, "tab:blue"), ("Even", is_even, "tab:orange")]:
-        c, mn, se, cnt = binned_stats(phase[m], flux[m], N_BINS)
-        win = np.abs(c) < 10 * half_dur_phase
-        ax.errorbar(c[win], (mn[win] - 1) * 1e6, yerr=se[win] * 1e6, fmt="o", ms=4, label=label, color=color)
+        c, mn, se, cnt = binned_stats_range(phase[m], flux[m], zoom_lo, zoom_hi, n_bins_zoom)
+        ax.errorbar(c, (mn - 1) * 1e6, yerr=se * 1e6, fmt="o", ms=4, label=label, color=color)
     ax.axvspan(-half_dur_phase, half_dur_phase, color="gray", alpha=0.15, label="Transitfenster")
     ax.axhline(0, color="black", lw=0.5)
     ax.set_xlabel("Phase")
@@ -131,10 +136,10 @@ for tic_id, params in CANDIDATES.items():
     print(f"  Sekundaereklipse-Tiefe: {sec_depth*1e6:.1f} ppm ({sec_sigma:.2f} sigma)")
 
     # --- Transitform: zoom binned primary transit profile ---
-    zoom_mask = np.abs(c_full) < 6 * half_dur_phase
+    c_zoom, mn_zoom, se_zoom, cnt_zoom = binned_stats_range(phase, flux, zoom_lo, zoom_hi, n_bins_zoom)
     fig, ax = plt.subplots(figsize=(7, 5))
-    ax.errorbar(c_full[zoom_mask] / half_dur_phase, (mn_full[zoom_mask] - 1) * 1e6,
-                yerr=se_full[zoom_mask] * 1e6, fmt="o-", ms=5, color="black")
+    ax.errorbar(c_zoom / half_dur_phase, (mn_zoom - 1) * 1e6,
+                yerr=se_zoom * 1e6, fmt="o-", ms=5, color="black")
     ax.axvspan(-1, 1, color="red", alpha=0.1)
     ax.set_xlabel("Phase / (Transitdauer/2)")
     ax.set_ylabel("Relativer Fluss - 1 [ppm]")
