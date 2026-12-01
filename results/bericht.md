@@ -264,6 +264,157 @@ warum beide Signale trotz bestandener übriger Tests nicht als sicher gelten.
 
 ---
 
+## Statistische Signifikanzprüfung: Ist das Signal echt oder Rauschen?
+
+Die bisherigen Tests prüfen, ob ein **entdecktes Signal** aussieht wie ein
+Doppelstern, ein Nachbarstern oder ein Instrumenten-Fehler. Sie beantworten
+aber nicht die davorliegende Frage: Ist das, was die Software als "Signal"
+gefunden hat, überhaupt mehr als nur eine zufällige Verdichtung von Rauschen?
+Dafür wurden fünf weitere, unabhängige Tests durchgeführt (ein sechster,
+der Inversionstest auf allen 50 Sternen, läuft noch und wird nachgetragen).
+
+### Test 1: Wie viele Sterne haben überhaupt so ein "Signal"?
+
+Wenn ein SDE-Wert von knapp 10 (die Schwelle, ab der ein Signal als
+"Kandidat" gilt) bei echten Planeten selten vorkommen würde, aber bei den
+hier durchsuchten 50 Sternen trotzdem häufig auftaucht, ist das ein
+Warnzeichen: Dann ist ein SDE um 10 offenbar einfach das, was bei dieser
+Datenqualität "normal" aus Rauschen herauskommt.
+
+![SDE-Verteilung aller 50 Sterne](signifikanz/sde_distribution.png)
+
+*Jeder der 50 durchsuchten Sterne liefert einen höchsten SDE-Wert – hier als
+Histogramm. Die beiden Kandidaten (rote/orange Linie) liegen bei SDE 9,93
+und 9,96.*
+
+![SDE-Verteilung, Ausschnitt](signifikanz/sde_distribution_zoom.png)
+
+**Ergebnis:** Der mittlere (Median-)SDE-Wert über alle 50 Sterne liegt bei
+9,41, und 21 von 50 Sternen (42 %) erreichen von sich aus einen SDE von 9,9
+oder mehr. Die beiden Kandidaten stehen also nicht am Rand einer Verteilung
+auffälliger Ausreißer, sondern mitten in der breiten Masse dessen, was bei
+diesen Sternen aus bloßem Rauschen zufällig herauskommt. Das ist ein klares
+Warnsignal gegen die Annahme, ihr SDE allein beweise ein echtes Signal.
+
+### Test 2: Hat die offizielle NASA/SPOC-Pipeline das Signal auch gefunden?
+
+Die NASA-Mission TESS hat eine eigene, unabhängige automatische Software,
+die jeden beobachteten Stern nach Transit-ähnlichen Signalen durchsucht und
+bei einem Fund einen sogenannten TCE ("Threshold Crossing Event") meldet.
+Wenn ein echter Planet vorliegt, sollte diese Pipeline ihn in der Regel
+ebenfalls aufspüren.
+
+**Ergebnis:** Für TIC 349376399 wurden alle 8 beobachteten Sektoren, für
+TIC 306472525 alle 21 beobachteten Sektoren überprüft. **In keinem einzigen
+Sektor hat die offizielle SPOC-Pipeline für einen der beiden Kandidaten
+einen TCE gemeldet.** Das spricht gegen die Realität der Signale – allerdings
+ist dieser Test nicht völlig beweiskräftig, da SPOC bei sehr flachen Signalen
+(125–414 ppm, also sehr nahe an der Nachweisgrenze) auch echte, aber schwache
+Planeten manchmal übersieht.
+
+### Test 3: Findet man das Signal in beiden Daten-Hälften unabhängig wieder?
+
+Jeder Kandidat wurde in zwei Hälften zerlegt (erste Hälfte der beobachteten
+Sektoren vs. zweite Hälfte), und die Suche wurde auf jeder Hälfte komplett
+unabhängig wiederholt. Ein echtes, periodisches Signal sollte in **beiden**
+Hälften bei (ungefähr) derselben Periode auftauchen, auch wenn die
+statistische Signifikanz wegen der halbierten Datenmenge schwächer ausfällt.
+
+**Ergebnis:**
+
+| Kandidat | 1. Hälfte | 2. Hälfte | Ursprüngliche Periode wiedergefunden? |
+|---|---|---|---|
+| TIC 349376399 (P=2,924 d) | SDE 7,41 bei P=2,467 d | SDE 6,50 bei P=0,734 d (grobe Harmonische) | **Nein, in keiner Hälfte** |
+| TIC 306472525 (P=5,093 d) | SDE 7,54 bei P=1,663 d (grobe Harmonische) | SDE 8,54 bei P=7,141 d | **Nein, in keiner Hälfte** |
+
+Bei keinem der beiden Kandidaten taucht die ursprüngliche Periode in einer
+der beiden unabhängigen Hälften als stärkstes Signal wieder auf – bestenfalls
+ein grober, nicht überzeugender Zusammenhang über eine "Harmonische" (ein
+ganzzahliges Teilverhältnis der Periode). Das ist ein deutliches Warnzeichen:
+Ein echtes Transitsignal sollte robust in Teildatensätzen wiederzufinden
+sein, Rauschen dagegen nicht.
+
+### Test 4: Würde die Software ein künstlich eingebautes Signal derselben Stärke zuverlässig finden?
+
+Um einzuschätzen, wie empfindlich die Suche bei diesen Sternen überhaupt
+ist, wurden künstliche ("synthetische") Transit-Signale mit genau der
+gleichen Tiefe und Dauer wie der jeweilige Kandidat – aber bei einer anderen,
+zufällig gewählten Periode – in die echten Messdaten eingefügt. Anschließend
+wurde die Suche erneut durchlaufen: Wird das künstliche Signal wiedergefunden,
+und mit welchem SDE?
+
+**Ergebnis TIC 349376399:** 4 von 5 künstlich eingefügten Signalen wurden
+klar wiedergefunden, mit SDE-Werten zwischen 15,0 und 18,3 (Median 15,5).
+Das echte Kandidatensignal hat dagegen nur SDE 9,96 – **deutlich weniger**,
+als ein echtes Signal dieser Tiefe bei diesem Stern eigentlich liefern
+sollte. Das ist ein starkes Argument **gegen** die Realität dieses Signals:
+Wäre es ein echter Transit derselben Tiefe, müsste es deutlich signifikanter
+heraustreten.
+
+**Ergebnis TIC 306472525:** Hier ist das Bild gemischter. Nur 1 von 5
+künstlichen Signalen wurde klar wiedergefunden (SDE 15,5). Bei den anderen 4
+Versuchen "gewann" in der erneuten Suche meist wieder die ursprüngliche
+Kandidatenperiode (5,093 d) mit einem SDE von 9,65–9,83 – nahezu identisch
+zum SDE des echten Kandidaten (9,93). Das deutet darauf hin, dass eine
+Signaltiefe von nur 113 ppm bei diesem Stern ohnehin nahe an der
+grundsätzlichen Nachweisgrenze liegt, unabhängig davon, ob das Signal real
+ist. Dieses Ergebnis ist damit **neutraler** als bei TIC 349376399 – es
+widerlegt den Kandidaten nicht, bestätigt ihn aber auch nicht.
+
+### Test 5: Passt die gemessene Transitdauer zur bekannten Sterngröße?
+
+![Sterndichte vs. Impact-Parameter TIC 349376399](signifikanz/density_vs_b_349376399.png)
+![Sterndichte vs. Impact-Parameter TIC 306472525](signifikanz/density_vs_b_306472525.png)
+
+Aus Periode, Transittiefe und Transitdauer lässt sich (für jeden möglichen
+"Impact-Parameter" b – wie zentral oder wie seitlich der Planet vor dem
+Stern vorbeizieht) berechnen, wie dicht der Stern sein müsste, damit alles
+geometrisch zusammenpasst. Diese erforderliche Dichte wird mit der aus dem
+TIC-Katalog bekannten, unabhängig gemessenen tatsächlichen Sterndichte
+verglichen.
+
+**Ergebnis TIC 349376399:** Bei einem mittigen Transit (b=0) müsste der
+Stern **148-mal dichter** sein als katalogisiert. Erst bei einem Impact-
+Parameter von b=1,002 – also praktisch exakt an der "streifenden" Grenze
+(b_max=1,020, wo der Planet den Stern nur noch am äußersten Rand streift) –
+passt die Geometrie zur bekannten Sterndichte. Ein derart extrem
+streifender Transit ist geometrisch zwar nicht unmöglich, aber hochgradig
+unwahrscheinlich und deckt sich mit dem bereits zuvor erkannten Schwachpunkt
+dieses Kandidaten.
+
+**Ergebnis TIC 306472525:** Hier ist die Situation weniger extrem. Bei b=0
+wäre eine 5,4-mal zu hohe Dichte nötig, aber schon bei einem plausiblen,
+deutlich weniger extremen Impact-Parameter von b=0,829 (die streifende
+Grenze liegt erst bei b_max=1,011) passt die Geometrie zur tatsächlichen
+Sterndichte. Ein solcher Impact-Parameter ist hoch, aber nicht unplausibel.
+
+### Zwischenfazit der Signifikanzprüfung
+
+Die fünf bisher abgeschlossenen Tests zeichnen ein **unterschiedliches
+Bild für beide Kandidaten**:
+
+- **TIC 349376399** sammelt mehrfach klar negative Evidenz: Sein SDE liegt
+  mitten in der Rauschverteilung der 50 Sterne, kein TCE, die Periode taucht
+  in keiner der beiden Datenhälften wieder auf, künstlich eingefügte Signale
+  derselben Tiefe werden deutlich signifikanter gefunden als das echte Signal,
+  und die Transitdauer passt nur bei einem praktisch streifenden Durchgang
+  zur Sterngröße. **Die Summe der Evidenz spricht deutlich gegen einen
+  echten Planeten.**
+- **TIC 306472525** zeigt dieselben Schwächen bei Test 1 (Rauschverteilung)
+  und Test 3 (Split-Half), aber die Tests 4 und 5 sind deutlich weniger
+  eindeutig: Die Injektionstests sind uneindeutig (die Nachweisgrenze dieses
+  Sterns liegt ohnehin nahe am Kandidaten-SDE), und ein plausibler
+  Impact-Parameter erklärt die Transitdauer. **Die Evidenz ist hier gemischt
+  – weder klar bestätigend noch klar widerlegend.**
+
+Ein sechster Test (Inversionstest: Lichtkurve komplett umgedreht, Suche
+erneut auf allen 50 Sternen durchlaufen – wenn dieselben hohen SDE-Werte
+auch im umgedrehten, garantiert "falschen" Signal auftauchen, spricht das
+für Instrumentenrauschen statt echte Transits) läuft noch und wird
+nachgetragen.
+
+---
+
 ## Ehrliche Einschätzung
 
 **Keiner der 30 Kandidaten ist ein überzeugender, bestätigter Planet.** Die
@@ -299,10 +450,21 @@ weitere, deutlich strengere Prüfung wurde inzwischen durchgeführt (siehe
 [`results/vetting/bericht.md`](vetting/bericht.md)) – mit dem Ergebnis, dass
 keine der klassischen Fehlalarm-Ursachen (Doppelstern, Nachbarstern,
 Instrumenten-Fehler) nachgewiesen werden konnte, aber auch kein eindeutiger
-Beweis für einen echten Planeten vorliegt. Beide bleiben damit unsichere,
-aber nicht widerlegte Kandidaten, die erst mit zusätzlichen, unabhängigen
-Beobachtungen (z. B. von einem anderen Teleskop) wirklich bestätigt oder
-verworfen werden könnten.
+Beweis für einen echten Planeten vorliegt.
+
+Eine zusätzliche, rein statistische Signifikanzprüfung (siehe Abschnitt
+"Statistische Signifikanzprüfung" oben) zeichnet nun ein differenzierteres
+Bild: **TIC 349376399 ist mit hoher Wahrscheinlichkeit kein echter Planet**
+– mehrere unabhängige Tests (Rauschverteilung, fehlender TCE, Split-Half-Test,
+Injektionstest, Transitdauer-Geometrie) sprechen übereinstimmend dagegen.
+**TIC 306472525 bleibt dagegen ein echter Grenzfall** – auch hier sprechen
+die Rauschverteilung und der Split-Half-Test gegen ein eindeutig reales
+Signal, aber Injektionstest und Transitdauer-Geometrie widerlegen es nicht.
+Beide Kandidaten sind damit statistisch nicht gesichert und könnten erst mit
+zusätzlichen, unabhängigen Beobachtungen (z. B. von einem anderen Teleskop)
+wirklich bestätigt oder verworfen werden – wobei die Gesamtschau der Evidenz
+für TIC 349376399 bereits deutlich in Richtung Fehlalarm/Rauschen zeigt, für
+TIC 306472525 aber bislang keine Entscheidung erlaubt.
 
 ---
 
