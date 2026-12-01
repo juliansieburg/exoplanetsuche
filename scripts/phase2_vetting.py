@@ -87,6 +87,9 @@ def check_simbad_vsx(ra, dec):
     return in_simbad_var, in_vsx
 
 
+SELF_MATCH_ARCSEC = 3.0  # Quelle gilt als der Zielstern selbst, nicht als Nachbar
+
+
 def check_gaia_neighbors(ra, dec, target_gmag):
     try:
         v = Vizier(columns=["*"], row_limit=200, vizier_server=VIZIER_SERVER)
@@ -94,9 +97,19 @@ def check_gaia_neighbors(ra, dec, target_gmag):
         if len(res) == 0:
             return 0, None
         t = res[0]
-        n = len(t)
+        cos_dec = np.cos(np.radians(dec))
+        sep_arcsec = np.sqrt(
+            ((np.asarray(t["RA_ICRS"], dtype=float) - ra) * cos_dec) ** 2
+            + (np.asarray(t["DE_ICRS"], dtype=float) - dec) ** 2
+        ) * 3600.0
+        is_neighbor = sep_arcsec > SELF_MATCH_ARCSEC
+        n = int(is_neighbor.sum())
         if target_gmag is not None and "Gmag" in t.colnames:
-            dmags = [float(g) - float(target_gmag) for g in t["Gmag"] if not np.ma.is_masked(g)]
+            dmags = [
+                float(g) - float(target_gmag)
+                for g, keep in zip(t["Gmag"], is_neighbor)
+                if keep and not np.ma.is_masked(g)
+            ]
             brightest_dmag = min(dmags) if dmags else None
         else:
             brightest_dmag = None
@@ -153,7 +166,7 @@ for r in candidates:
 
     odd_even_flag = odd_even > 3.0
     secondary_flag = sec_sigma > 5.0
-    neighbor_flag = (brightest_dmag is not None) and (brightest_dmag < DELTA_MAG_BRIGHT_NEIGHBOR) and (n_neighbors and n_neighbors > 1)
+    neighbor_flag = (brightest_dmag is not None) and (brightest_dmag < DELTA_MAG_BRIGHT_NEIGHBOR)
 
     exp_dur = expected_max_duration(period, rstar, mstar)
     duration_plausible = (exp_dur is not None) and (duration <= exp_dur * 1.5)
