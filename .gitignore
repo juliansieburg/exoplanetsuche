@@ -3,3 +3,4 @@ __pycache__/
 *.fits
 .ipynb_checkpoints/
 *.log
+*_gaia_background.csv
