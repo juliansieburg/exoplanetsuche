@@ -144,35 +144,123 @@ oder instrumentelle Systematik). Details: `results/phase2/vetting_results.csv`.
 ![TIC 349376399](phase2/plots/tic_349376399.png)
 ![TIC 306472525](phase2/plots/tic_306472525.png)
 
-**Update nach vertiefter, unabhängiger Nachprüfung** (siehe
-[`results/vetting/bericht.md`](vetting/bericht.md) für alle Details,
-Plots und Zahlen): Für beide Kandidaten wurden danach noch deutlich
-strengere Tests gemacht – unter der Annahme "erstmal Fehlalarm, bis das
-Gegenteil bewiesen ist". Kurz zusammengefasst:
+## Vertiefte, unabhängige Nachprüfung der zwei Kandidaten
 
-- Beide Sterne stehen in keinem einzigen bekannten Katalog (kein TOI, keine
-  bekannte Doppelsternklassifizierung in SIMBAD, kein Treffer in der
-  Variablensternliste VSX, kein Treffer im TESS-Doppelstern-Katalog).
-- Die Tiefe bleibt gleich, egal ob man mit einer größeren oder kleineren
-  Foto­metrie-Apertur misst oder die Glättung der Lichtkurve verändert – ein
-  einzelner, schwacher Messfehler der Pipeline ist damit unwahrscheinlich.
-- Die geraden und ungeraden Transits sind gleich tief, es gibt keine zweite
-  Verdunkelung auf der gegenüberliegenden Bahnseite – beides spricht gegen
-  einen Doppelstern als Erklärung.
-- Ein echter Schwachpunkt bleibt: Aus Periode, Sternmasse und -radius
-  errechnet sich eine deutlich längere Transitdauer, als tatsächlich
-  gemessen wird. Das lässt sich nur erklären, wenn die Bahn sehr knapp am
-  Sternrand vorbeiführt (fast "streifend") – geometrisch möglich, aber von
-  Natur aus unwahrscheinlicher als ein zentraler Durchgang, und so eine
-  kurze, flache Verdunkelung kann auch durch einen schwachen Hintergrundstern
-  entstehen, der zufällig im selben Bildpunkt liegt.
-- Die Signale sind so schwach, dass man einen einzelnen Transit mit bloßem
-  Auge nicht erkennen kann – erst die Kombination vieler Transits macht das
-  Signal sichtbar. Ein Test, ob das Dimmen wirklich vom Zielstern und nicht
-  von einem Nachbarpixel kommt (Zentroid-Verschiebung), war bei diesem
-  schwachen Signal nicht aussagekräftig: Das gemessene "Wackeln" der
-  Lichtquelle lag im Bereich dessen, was man allein durch Bildrauschen
-  erwarten würde.
+Weil die beiden Signale oben nur gerade so die automatischen Schwellenwerte
+überschritten haben, wurden sie danach noch einmal von Grund auf neu und
+strenger geprüft – diesmal unter der Annahme **"es ist ein Fehlalarm, bis
+die Daten das Gegenteil zeigen"**. Alle Rohdaten, Zahlen und zusätzlichen
+Diagramme liegen in `results/vetting/` und in
+[`results/vetting/bericht.md`](vetting/bericht.md). Im Folgenden die
+wichtigsten Schritte in einfachen Worten.
+
+### Ist der Stern schon bekannt?
+
+Beide Sterne wurden in keiner einzigen der geprüften Datenbanken gefunden:
+nicht in der TOI- oder CTOI-Liste (TESS-eigene Kandidatenlisten), nicht im
+NASA Exoplanet Archive, nicht als bekannter veränderlicher oder Doppelstern
+in SIMBAD, nicht in der Variablensternliste VSX und nicht im TESS-Katalog
+für bedeckungsveränderliche Doppelsterne. Das schließt nichts aus, zeigt
+aber: Es gibt keinen bekannten Grund, das Signal von vornherein für einen
+Fehlalarm zu halten.
+
+### Sieht man die einzelnen Transits?
+
+Nein. Die Signale sind so schwach, dass ein einzelner Transit im Rauschen
+der Messdaten komplett untergeht – man sieht ihn erst, wenn man sehr viele
+Transits übereinanderlegt:
+
+![Einzeltransite TIC 349376399, Sektor 87](vetting/tic349376399/sector_87_transits.png)
+
+*Acht einzelne, acht Tage auseinanderliegende Durchgänge von TIC 349376399 in
+Sektor 87 – der rosa Streifen markiert, wann ein Transit stattfinden sollte.
+Mit bloßem Auge ist nichts zu erkennen, der Effekt ist viel kleiner als das
+Punkt-zu-Punkt-Rauschen.*
+
+Erst wenn man alle Transits (58 bzw. 93 Stück) aufeinanderlegt und mittelt,
+wird eine Delle sichtbar:
+
+![Transitform TIC 349376399](vetting/tic349376399/transit_shape.png)
+![Transitform TIC 306472525](vetting/tic306472525/transit_shape.png)
+
+*Gemittelte, gebinnte Lichtkurve um die erwartete Transitzeit (rosa Fläche)
+für beide Kandidaten. Eine klare, konsistente Einsenkung ist zu sehen –
+das Signal ist real in den Daten vorhanden, kein reiner Zufallstreffer der
+Suchsoftware.*
+
+### Ist die Tiefe bei jedem einzelnen Transit ungefähr gleich?
+
+Ja. Trägt man die gemessene Tiefe jedes einzelnen Transits separat auf, so
+streuen die Werte um einen gemeinsamen Mittelwert, wie es das Rauschen
+allein erwarten lässt – es gibt keine auffälligen Sprünge zwischen
+verschiedenen Beobachtungssektoren (Jahren):
+
+![Tiefe pro Transit TIC 349376399](vetting/tic349376399/depth_per_transit.png)
+
+*Jeder Punkt ist ein einzelner Transit, farblich nach TESS-Sektor sortiert.
+Die gestrichelte Linie ist der gewichtete Mittelwert. Die Streuung passt zu
+den Fehlerbalken – ein Zeichen für ein konsistentes, nicht zufällig
+hereingerutschtes Signal.*
+
+### Könnte es ein Doppelstern sein? (Odd/Even-Test und zweite Verdunkelung)
+
+Bei einem bedeckungsveränderlichen Doppelstern sind die Verdunkelungen bei
+geraden und ungeraden Durchgängen oft unterschiedlich tief (weil abwechselnd
+der hellere und der dunklere Stern bedeckt wird), und es gibt meist eine
+zweite, schwächere Verdunkelung auf der gegenüberliegenden Bahnseite. Beides
+wurde explizit gesucht – und bei beiden Kandidaten **nicht gefunden**:
+
+![Odd/Even TIC 349376399](vetting/tic349376399/odd_even_comparison.png)
+![Volle Phase TIC 349376399](vetting/tic349376399/full_phase_secondary_search.png)
+
+*Links: gerade (blau) und ungerade (orange) Transits sind innerhalb der
+Fehlerbalken gleich tief. Rechts: über die komplette Umlaufbahn verteilt
+gibt es außer beim erwarteten Haupttransit (rot) keine weitere, versteckte
+Verdunkelung – auch nicht im "Sekundärfenster" (blau) bei halber Periode.*
+
+### Hängt das Ergebnis von der verwendeten Software-Einstellung ab?
+
+Um auszuschließen, dass die gemessene Tiefe nur ein Artefakt der eigenen
+Pipeline ist, wurde sie mit einer kleineren und einer größeren
+Foto­metrie-Apertur (dem Bildausschnitt, aus dem das Licht des Sterns
+aufsummiert wird) sowie mit unterschiedlich starker Glättung der Lichtkurve
+erneut gemessen:
+
+![Apertur-Vergleich TIC 349376399](vetting/tic349376399/aperture_comparison.png)
+
+*Die drei Aperturen (schwarz = Standard, blau = kleiner, rot = größer)
+ergeben innerhalb der Fehlerbalken dieselbe Transittiefe. Auch unterschiedlich
+starke Glättung (nicht abgebildet, siehe `results/vetting/systematics_summary.json`)
+ändert das Ergebnis nicht wesentlich. Zusätzlich fällt kein einziger Transit
+mit einem "Momentum Dump" (einem technischen Ereignis, bei dem die Sonde ihre
+Lageregelung nachjustiert) zusammen, und der Himmelshintergrund zeigt keine
+Verdunkelung zur Transitzeit.*
+
+### Kommt das Licht wirklich vom Zielstern? (Nachbarsterne und Pixel-Analyse)
+
+Im Umkreis von 2 Bogenminuten wurden mit Gaia alle Nachbarsterne gesucht.
+Der jeweils nächste Nachbar ist so weit entfernt oder so viel lichtschwächer,
+dass er höchstens 0,03 % (TIC 349376399) bzw. 1,4 % (TIC 306472525) des
+gemessenen Lichts beisteuern könnte – zu wenig, um die Verdunkelung
+vorzutäuschen. Ein zusätzlicher Test, bei dem geprüft wird, ob sich der
+"Schwerpunkt" des Lichts auf dem Kamerabild während eines Transits leicht
+verschiebt (was auf einen störenden Nachbarstern statt den Zielstern
+hindeuten würde), war bei diesem schwachen Signal allerdings **nicht
+aussagekräftig**: Die gemessene Verschiebung lag im Bereich dessen, was
+allein durch das Bildrauschen zu erwarten ist – weder ein Hinweis auf noch
+ein Ausschluss eines Fremdlicht-Ursprungs.
+
+### Der verbleibende Schwachpunkt: die Transitdauer
+
+Aus Umlaufperiode, Sternmasse und Sternradius lässt sich berechnen, wie lange
+ein Transit höchstens dauern dürfte, wenn der Planet mittig vor dem Stern
+vorbeizieht. Gemessen wird bei beiden Kandidaten eine deutlich **kürzere**
+Dauer. Das lässt sich nur erklären, wenn die Bahn sehr knapp am Sternrand
+vorbeiführt (ein fast "streifender" Durchgang) – geometrisch möglich, aber
+von Natur aus seltener als ein mittiger Durchgang, und eine kurze, flache
+Verdunkelung dieser Art kann im Prinzip auch von einem lichtschwachen
+Hintergrundstern im selben Kamerapixel stammen. Das ist der Hauptgrund,
+warum beide Signale trotz bestandener übriger Tests nicht als sicher gelten.
 
 ---
 
