@@ -1,0 +1,71 @@
+{
+  "349376399": {
+    "half1": {
+      "sectors": [
+        87,
+        88,
+        89,
+        90
+      ],
+      "sde": 7.41055231730442,
+      "period": 2.467040214846899,
+      "n_transits": 39,
+      "matches_original_period": false,
+      "matches_harmonic": false
+    },
+    "half2": {
+      "sectors": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "sde": 6.498324215900043,
+      "period": 0.7336739862483096,
+      "n_transits": 113,
+      "matches_original_period": false,
+      "matches_harmonic": true
+    }
+  },
+  "306472525": {
+    "half1": {
+      "sectors": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "sde": 7.542798658099393,
+      "period": 1.6627388810221593,
+      "n_transits": 131,
+      "matches_original_period": false,
+      "matches_harmonic": true
+    },
+    "half2": {
+      "sectors": [
+        37,
+        38,
+        39,
+        87,
+        88,
+        89,
+        90,
+        93,
+        94,
+        95,
+        96
+      ],
+      "sde": 8.537682252436634,
+      "period": 7.1408418052438245,
+      "n_transits": 35,
+      "matches_original_period": false,
+      "matches_harmonic": false
+    }
+  }
+}
