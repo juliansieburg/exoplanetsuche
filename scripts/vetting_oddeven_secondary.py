@@ -144,11 +144,11 @@ for tic_id, params in CANDIDATES.items():
     plt.close(fig)
 
     summary[tic_id] = {
-        "odd_depth_ppm": d_odd * 1e6, "odd_depth_err_ppm": e_odd * 1e6,
-        "even_depth_ppm": d_even * 1e6, "even_depth_err_ppm": e_even * 1e6,
-        "odd_even_diff_ppm": diff * 1e6, "odd_even_diff_sigma": sigma,
-        "secondary_depth_ppm": sec_depth * 1e6 if np.isfinite(sec_depth) else None,
-        "secondary_sigma": sec_sigma if np.isfinite(sec_sigma) else None,
+        "odd_depth_ppm": float(d_odd * 1e6), "odd_depth_err_ppm": float(e_odd * 1e6),
+        "even_depth_ppm": float(d_even * 1e6), "even_depth_err_ppm": float(e_even * 1e6),
+        "odd_even_diff_ppm": float(diff * 1e6), "odd_even_diff_sigma": float(sigma),
+        "secondary_depth_ppm": float(sec_depth * 1e6) if np.isfinite(sec_depth) else None,
+        "secondary_sigma": float(sec_sigma) if np.isfinite(sec_sigma) else None,
     }
 
 with open(f"{OUT_DIR}/oddeven_secondary_summary.json", "w") as f:
