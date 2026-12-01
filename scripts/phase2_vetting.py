@@ -19,7 +19,14 @@ from astroquery.vizier import Vizier
 warnings.filterwarnings("ignore")
 
 Simbad.server = "simbad.harvard.edu"
+Simbad.add_votable_fields("otype")
 VIZIER_SERVER = "vizier.cfa.harvard.edu"
+
+# SIMBAD otype-Praefixe/Codes, die auf Variabilitaet bzw. ein Doppelsternsystem hindeuten
+VARIABLE_OTYPE_MARKERS = (
+    "V*", "Al*", "EB*", "RR*", "Ce*", "dS*", "Mi*", "SR*", "Pu*", "LP*",
+    "Er*", "El*", "RS*", "BY*", "WU*", "EP*", "**", "SB*", "El", "Ec*",
+)
 
 TLS_CSV = "results/phase2/tls_results.csv"
 SELECTED_CSV = "results/phase2/selected_stars.csv"
@@ -69,9 +76,9 @@ def check_simbad_vsx(ra, dec):
     in_vsx = False
     try:
         s = Simbad.query_region(f"{ra} {dec}", radius=f"{NEIGHBOR_RADIUS_ARCSEC // 2}s")
-        if s is not None and len(s) > 0:
-            otypes = [str(x) for x in s["otype"]] if "otype" in s.colnames else []
-            in_simbad_var = any("*" in o or "V" in o or "Ecl" in o for o in otypes) or len(s) > 0
+        if s is not None and len(s) > 0 and "otype" in s.colnames:
+            otypes = [str(x) for x in s["otype"]]
+            in_simbad_var = any(o in VARIABLE_OTYPE_MARKERS for o in otypes)
     except Exception as e:
         print(f"  SIMBAD Fehler: {e}")
         in_simbad_var = None
