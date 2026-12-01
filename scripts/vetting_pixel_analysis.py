@@ -19,6 +19,7 @@ OUT_DIR = "results/vetting"
 NEIGHBOR_RADIUS_ARCSEC = 120  # 2 Bogenminuten
 SELF_MATCH_ARCSEC = 3.0
 N_SECTORS_FOR_PIXEL = 4  # pro Kandidat, fuer Zentroid/Differenzbild-Analyse
+RNG = np.random.default_rng(123)
 
 CANDIDATES = {
     "349376399": {"period": 2.9237507529150246, "t0": 3666.686528674148, "duration": 0.03173416477841009},
@@ -135,6 +136,25 @@ for tic_id, params in CANDIDATES.items():
         else:
             shift_arcsec = None
 
+        # Bootstrap-Nulltest: wie gross waere der "Shift" allein durch Rauschen,
+        # wenn wir zufaellige Zeitpunkte statt der echten Transitzeiten nehmen?
+        good_idx = np.where(good)[0]
+        n_in, n_out_n = int(in_mask.sum()), int(out_mask.sum())
+        null_shifts = []
+        if len(good_idx) > (n_in + n_out_n):
+            for _ in range(200):
+                draw = RNG.choice(good_idx, size=n_in + n_out_n, replace=False)
+                a_idx, b_idx = draw[:n_in], draw[n_in:]
+                img_a = np.nanmedian(flux[a_idx], axis=0)
+                img_b = np.nanmedian(flux[b_idx], axis=0)
+                d_img = img_b - img_a
+                cxa, cya = centroid(d_img)
+                cxb, cyb = centroid(img_b)
+                if cxa is not None and cxb is not None:
+                    null_shifts.append(np.hypot(cxa - cxb, cya - cyb) * pix_scale)
+        null_shifts = np.array(null_shifts)
+        null_median = float(np.median(null_shifts)) if len(null_shifts) else None
+
         fig, axes = plt.subplots(1, 3, figsize=(13, 4))
         for ax, img, title in zip(
             axes, [img_out, img_in, diff_img],
@@ -156,13 +176,30 @@ for tic_id, params in CANDIDATES.items():
         fig.savefig(f"{outdir}/tpf_diffimage_sector_{sector}.png", dpi=130)
         plt.close(fig)
 
-        centroid_shifts.append({"sector": str(sector), "shift_arcsec": float(shift_arcsec) if shift_arcsec is not None else None})
-        print(f"    Sektor {sector}: Zentroid-Shift = {shift_arcsec:.3f}'' (1 TESS-Pixel = 21'')"
-              if shift_arcsec is not None else f"    Sektor {sector}: Zentroid nicht berechenbar")
+        centroid_shifts.append({
+            "sector": str(sector), "shift_arcsec": float(shift_arcsec) if shift_arcsec is not None else None,
+            "null_median_shift_arcsec": null_median,
+        })
+        if shift_arcsec is not None and null_median is not None:
+            print(f"    Sektor {sector}: Zentroid-Shift = {shift_arcsec:.3f}'' | "
+                  f"Rausch-Nullniveau (Bootstrap-Median) = {null_median:.3f}'' "
+                  f"-> {'konsistent mit Rauschen' if shift_arcsec <= 2*null_median else 'ueber Rauschniveau'}")
+        else:
+            print(f"    Sektor {sector}: Zentroid nicht berechenbar")
 
     shifts = [c["shift_arcsec"] for c in centroid_shifts if c["shift_arcsec"] is not None]
+    null_medians = [c["null_median_shift_arcsec"] for c in centroid_shifts if c["null_median_shift_arcsec"] is not None]
     max_shift = max(shifts) if shifts else None
     mean_shift = float(np.mean(shifts)) if shifts else None
+    mean_null = float(np.mean(null_medians)) if null_medians else None
+    # Jeder Sektor "ueber Rauschniveau", wenn gemessener Shift > 2x Bootstrap-Nullniveau
+    n_above_noise = sum(
+        1 for c in centroid_shifts
+        if c["shift_arcsec"] is not None and c["null_median_shift_arcsec"] is not None
+        and c["shift_arcsec"] > 2 * c["null_median_shift_arcsec"]
+    )
+    centroid_test_meaningful = mean_null is not None and mean_null < 10.0  # grobe Faustregel
+    centroid_shift_significant = n_above_noise >= max(1, len(centroid_shifts) // 2)
 
     summary[tic_id] = {
         "ra": ra, "dec": dec, "tmag": tmag,
@@ -174,7 +211,16 @@ for tic_id, params in CANDIDATES.items():
         "centroid_shifts": centroid_shifts,
         "max_centroid_shift_arcsec": max_shift,
         "mean_centroid_shift_arcsec": mean_shift,
+        "mean_bootstrap_noise_floor_arcsec": mean_null,
+        "n_sectors_above_noise_floor": n_above_noise,
+        "centroid_test_statistically_meaningful": centroid_test_meaningful,
+        "centroid_shift_significant": centroid_shift_significant,
     }
+    print(f"  -> mittlerer Shift={mean_shift:.2f}'' vs. mittleres Rauschniveau={mean_null:.2f}'' "
+          f"({n_above_noise}/{len(centroid_shifts)} Sektoren ueber 2x Rauschniveau)")
+    if not centroid_test_meaningful:
+        print("  WARNUNG: Rauschniveau selbst ist so gross (>10''), dass der Zentroid-Test bei diesem "
+              "S/N nicht aussagekraeftig ist (Signal zu schwach fuer Pixel-Level-Centroiding).")
 
 with open(f"{OUT_DIR}/pixel_analysis_summary.json", "w") as f:
     json.dump(summary, f, indent=2)
