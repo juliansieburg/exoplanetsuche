@@ -128,22 +128,51 @@ oder instrumentelle Systematik). Details: `results/phase2/vetting_results.csv`.
 ### TIC 349376399 (SDE 9.96, P = 2.9238 d)
 
 - Sterntyp: Teff ≈ 5618 K (G/K-Stern), R⋆ ≈ 1.52 R☉, M⋆ ≈ 0.99 M☉
-- Transittiefe 414 ppm → Rp ≈ 3.4 R⊕ (Mini-Neptun-Größenordnung, bei
-  angenommener kreisförmiger Bahn und b≈0)
+- Transittiefe ≈ 420 ppm → Planetengröße ≈ 3.4 Erdradien (Mini-Neptun-Größe)
 - 58 Transits über die beobachteten Sektoren, Odd/Even- und
   Sekundäreklipse-Checks unauffällig, kein VSX/SIMBAD/TOI/Exoplanet-Archive-Treffer,
-  kein hellerer Nachbar < 1′, Transitdauer plausibel.
+  kein hellerer Nachbar < 1′.
 
 ### TIC 306472525 (SDE 9.93, P = 5.0932 d)
 
 - Sterntyp: Teff ≈ 3675 K (M-Zwerg), R⋆ ≈ 0.48 R☉, M⋆ ≈ 0.47 M☉
-- Transittiefe 125 ppm → Rp ≈ 0.58 R⊕ (sub-Erdgröße; nur wegen des kleinen
-  Sterns überhaupt detektierbar)
+- Transittiefe ≈ 113 ppm → Planetengröße ≈ 0.55 Erdradien (kleiner als die Erde;
+  nur wegen des kleinen Sterns überhaupt sichtbar)
 - 93 Transits, alle Checks unauffällig, keine Katalogtreffer, kein
-  hellerer Nachbar, Transitdauer plausibel.
+  hellerer Nachbar.
 
 ![TIC 349376399](phase2/plots/tic_349376399.png)
 ![TIC 306472525](phase2/plots/tic_306472525.png)
+
+**Update nach vertiefter, unabhängiger Nachprüfung** (siehe
+[`results/vetting/bericht.md`](vetting/bericht.md) für alle Details,
+Plots und Zahlen): Für beide Kandidaten wurden danach noch deutlich
+strengere Tests gemacht – unter der Annahme "erstmal Fehlalarm, bis das
+Gegenteil bewiesen ist". Kurz zusammengefasst:
+
+- Beide Sterne stehen in keinem einzigen bekannten Katalog (kein TOI, keine
+  bekannte Doppelsternklassifizierung in SIMBAD, kein Treffer in der
+  Variablensternliste VSX, kein Treffer im TESS-Doppelstern-Katalog).
+- Die Tiefe bleibt gleich, egal ob man mit einer größeren oder kleineren
+  Foto­metrie-Apertur misst oder die Glättung der Lichtkurve verändert – ein
+  einzelner, schwacher Messfehler der Pipeline ist damit unwahrscheinlich.
+- Die geraden und ungeraden Transits sind gleich tief, es gibt keine zweite
+  Verdunkelung auf der gegenüberliegenden Bahnseite – beides spricht gegen
+  einen Doppelstern als Erklärung.
+- Ein echter Schwachpunkt bleibt: Aus Periode, Sternmasse und -radius
+  errechnet sich eine deutlich längere Transitdauer, als tatsächlich
+  gemessen wird. Das lässt sich nur erklären, wenn die Bahn sehr knapp am
+  Sternrand vorbeiführt (fast "streifend") – geometrisch möglich, aber von
+  Natur aus unwahrscheinlicher als ein zentraler Durchgang, und so eine
+  kurze, flache Verdunkelung kann auch durch einen schwachen Hintergrundstern
+  entstehen, der zufällig im selben Bildpunkt liegt.
+- Die Signale sind so schwach, dass man einen einzelnen Transit mit bloßem
+  Auge nicht erkennen kann – erst die Kombination vieler Transits macht das
+  Signal sichtbar. Ein Test, ob das Dimmen wirklich vom Zielstern und nicht
+  von einem Nachbarpixel kommt (Zentroid-Verschiebung), war bei diesem
+  schwachen Signal nicht aussagekräftig: Das gemessene "Wackeln" der
+  Lichtquelle lag im Bereich dessen, was man allein durch Bildrauschen
+  erwarten würde.
 
 ---
 
@@ -177,10 +206,15 @@ alle hier implementierten automatischen Checks, aber:
   TESS-Pixels von 21″) nicht aus.
 
 **Fazit:** TIC 349376399 und TIC 306472525 sind die einzigen Signale aus
-dieser Suche, die eine weitere Prüfung (z. B. mit unabhängigen Daten,
-Pixel-Level-Centroid-Analyse oder bodengebundener Nachbeobachtung) rechtfertigen
-würden – aber keines davon sollte ohne diese weitere Prüfung als
-Planetenkandidat gemeldet werden.
+dieser Suche, die eine weitere Prüfung rechtfertigen würden. Diese
+weitere, deutlich strengere Prüfung wurde inzwischen durchgeführt (siehe
+[`results/vetting/bericht.md`](vetting/bericht.md)) – mit dem Ergebnis, dass
+keine der klassischen Fehlalarm-Ursachen (Doppelstern, Nachbarstern,
+Instrumenten-Fehler) nachgewiesen werden konnte, aber auch kein eindeutiger
+Beweis für einen echten Planeten vorliegt. Beide bleiben damit unsichere,
+aber nicht widerlegte Kandidaten, die erst mit zusätzlichen, unabhängigen
+Beobachtungen (z. B. von einem anderen Teleskop) wirklich bestätigt oder
+verworfen werden könnten.
 
 ---
 
