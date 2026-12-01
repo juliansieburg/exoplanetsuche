@@ -95,7 +95,7 @@ for tic_id, params in CANDIDATES.items():
         sector = tpf.meta.get("SECTOR", "?")
         time = tpf.time.value
         flux = tpf.flux.value  # (ntime, ny, nx)
-        quality = tpf.quality.value if hasattr(tpf, "quality") else np.zeros(len(time))
+        quality = np.asarray(tpf.quality) if hasattr(tpf, "quality") else np.zeros(len(time))
         good = (quality == 0) & np.isfinite(flux).all(axis=(1, 2))
 
         epoch = np.round((time - t0) / period)
