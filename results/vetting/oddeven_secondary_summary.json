@@ -1,0 +1,22 @@
+{
+  "349376399": {
+    "odd_depth_ppm": 319.55860434840224,
+    "odd_depth_err_ppm": 93.06871474890183,
+    "even_depth_ppm": 422.84953949356384,
+    "even_depth_err_ppm": 90.99141248682241,
+    "odd_even_diff_ppm": -103.29093514516163,
+    "odd_even_diff_sigma": 0.7935783884649357,
+    "secondary_depth_ppm": 111.21859505147657,
+    "secondary_sigma": 1.7660584970864848
+  },
+  "306472525": {
+    "odd_depth_ppm": 84.57714306775443,
+    "odd_depth_err_ppm": 28.379466144723533,
+    "even_depth_ppm": 142.8826235850833,
+    "even_depth_err_ppm": 28.815988737811796,
+    "odd_even_diff_ppm": -58.30548051732887,
+    "odd_even_diff_sigma": 1.441618045880326,
+    "secondary_depth_ppm": -16.356728365085615,
+    "secondary_sigma": -0.8135959118622261
+  }
+}
