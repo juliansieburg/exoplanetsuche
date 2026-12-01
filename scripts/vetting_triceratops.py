@@ -140,7 +140,15 @@ for tic_id, p in CANDIDATES.items():
     period, t0, duration, depth = p["period"], p["t0"], p["duration"], p["depth"]
 
     search = lk.search_lightcurve(f"TIC {tic_id}", mission="TESS", author="SPOC", exptime=120)
-    sectors = np.array(sorted({int(row["mission"].split()[-1]) for row in search.table}))
+    all_sectors = sorted({int(row["mission"].split()[-1]) for row in search.table})
+    # Aus Laufzeitgruenden (TESScut-Download pro Sektor) auf eine repraesentative
+    # Auswahl begrenzen: erster, mittlerer und letzter Sektor sowie bis zu 2 weitere.
+    if len(all_sectors) > 4:
+        idx = sorted(set([0, len(all_sectors) // 3, 2 * len(all_sectors) // 3, len(all_sectors) - 1]))
+        sectors = np.array([all_sectors[i] for i in idx])
+    else:
+        sectors = np.array(all_sectors)
+    print(f"  Verwende {len(sectors)} von {len(all_sectors)} Sektoren fuer triceratops: {sectors}", flush=True)
     lc_collection = search.download_all()
     lc = lc_collection.stitch().remove_nans()
     flat = lc.flatten(window_length=401)
