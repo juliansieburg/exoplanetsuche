@@ -104,7 +104,17 @@ for tic_id, p in CANDIDATES.items():
         "explains_duration_with_plausible_b": explains_duration,
     }
 
+def _json_default(o):
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    raise TypeError(f"Object of type {o.__class__.__name__} is not JSON serializable")
+
+
 with open(f"{OUT_DIR}/density_fit.json", "w") as f:
-    json.dump(summary, f, indent=2)
+    json.dump(summary, f, indent=2, default=_json_default)
 
 print(f"\nGespeichert: {OUT_DIR}/density_fit.json")
