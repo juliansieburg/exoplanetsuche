@@ -388,30 +388,68 @@ deutlich weniger extremen Impact-Parameter von b=0,829 (die streifende
 Grenze liegt erst bei b_max=1,011) passt die Geometrie zur tatsächlichen
 Sterndichte. Ein solcher Impact-Parameter ist hoch, aber nicht unplausibel.
 
+### Test 6: Verschwindet das Signal, wenn man die Lichtkurve umdreht?
+
+Die Suchsoftware (TLS) sucht gezielt nach **Verdunkelungen** (Senken) in der
+Lichtkurve – so sieht ein Transit aus. Spiegelt man den gesamten Lichtstrom
+künstlich um (aus jeder Verdunkelung wird eine Aufhellung, und umgekehrt),
+sollte ein echtes periodisches Verdunkelungs-Signal bei der ursprünglichen
+Periode **verschwinden**, weil die Software dort nun nur noch eine
+"Aufhellung" sieht, nach der sie gar nicht sucht. Bleibt dagegen bei genau
+dieser Periode auch nach dem Umdrehen ein auffälliger Wert stehen, würde das
+heißen, dass dort einfach allgemeines, richtungsunabhängiges Rauschen sitzt.
+
+**Ergebnis:** Bei beiden Kandidaten fällt der Wert bei der jeweils
+ursprünglichen Periode nach dem Umdrehen von knapp 9,9 auf **deutlich unter
+0** (TIC 349376399: −0,60; TIC 306472525: −0,44) – dort ist nach der
+Spiegelung also rein gar nichts Auffälliges mehr zu sehen. Das global
+stärkste Signal im umgedrehten (also garantiert "falschen") Datensatz liegt
+bei beiden Sternen bei SDE 8,3–9,1, allerdings bei einer ganz anderen
+Periode.
+
+**Einordnung:** Dieses Ergebnis ist in gewisser Weise erwartbar und zugleich
+nur bedingt aussagekräftig. Es bestätigt, dass die gefundene Verdunkelung
+bei beiden Kandidaten ein **konsistentes, bei exakt dieser Periode
+wiederkehrendes Merkmal der Daten ist** und nicht einfach eine zufällige
+Rauschspitze, die ebenso gut als Aufhellung hätte auftreten können – das ist
+ein kleines Plus für die Realität des periodischen Musters an sich. Es
+beweist aber **nicht**, dass dieses Muster von einem Planeten stammt: Auch
+andere periodische, aber nicht-planetare Verdunkelungen (z. B. durch eine
+Sternvariabilität oder einen verdeckten Bedeckungsveränderlichen) würden
+beim Umdrehen genauso verschwinden. Dass das globale Rauschmaximum im
+umgedrehten Datensatz mit SDE 8,3–9,1 ähnlich hoch bleibt wie bei vielen
+anderen Sternen (siehe Test 1), bestätigt außerdem erneut, dass SDE-Werte in
+dieser Größenordnung bei diesem Datensatz grundsätzlich häufig aus Rauschen
+entstehen.
+
 ### Zwischenfazit der Signifikanzprüfung
 
-Die fünf bisher abgeschlossenen Tests zeichnen ein **unterschiedliches
-Bild für beide Kandidaten**:
+Alle sechs Tests zusammen zeichnen ein **unterschiedliches Bild für beide
+Kandidaten**:
 
 - **TIC 349376399** sammelt mehrfach klar negative Evidenz: Sein SDE liegt
   mitten in der Rauschverteilung der 50 Sterne, kein TCE, die Periode taucht
   in keiner der beiden Datenhälften wieder auf, künstlich eingefügte Signale
   derselben Tiefe werden deutlich signifikanter gefunden als das echte Signal,
   und die Transitdauer passt nur bei einem praktisch streifenden Durchgang
-  zur Sterngröße. **Die Summe der Evidenz spricht deutlich gegen einen
-  echten Planeten.**
+  zur Sterngröße. Der Inversionstest zeigt zwar, dass die Verdunkelung an
+  sich real und konsistent ist, sagt aber nichts über ihre Ursache aus.
+  **Die Summe der Evidenz spricht deutlich gegen einen echten Planeten.**
 - **TIC 306472525** zeigt dieselben Schwächen bei Test 1 (Rauschverteilung)
   und Test 3 (Split-Half), aber die Tests 4 und 5 sind deutlich weniger
   eindeutig: Die Injektionstests sind uneindeutig (die Nachweisgrenze dieses
   Sterns liegt ohnehin nahe am Kandidaten-SDE), und ein plausibler
-  Impact-Parameter erklärt die Transitdauer. **Die Evidenz ist hier gemischt
-  – weder klar bestätigend noch klar widerlegend.**
+  Impact-Parameter erklärt die Transitdauer. Auch hier bestätigt der
+  Inversionstest nur, dass die Verdunkelung konsistent ist, ohne die
+  eigentliche Streitfrage (Planet oder etwas anderes) zu klären.
+  **Die Evidenz ist hier gemischt – weder klar bestätigend noch klar
+  widerlegend.**
 
-Ein sechster Test (Inversionstest: Lichtkurve komplett umgedreht, Suche
-erneut auf allen 50 Sternen durchlaufen – wenn dieselben hohen SDE-Werte
-auch im umgedrehten, garantiert "falschen" Signal auftauchen, spricht das
-für Instrumentenrauschen statt echte Transits) läuft noch und wird
-nachgetragen.
+Ein letzter, unabhängiger Test – die Berechnung einer Fehlalarm-
+Wahrscheinlichkeit (FPP) mit der Software `triceratops`, die alle
+geometrisch möglichen Fehlalarm-Szenarien (Doppelstern, Hintergrundstern
+etc.) gegen das Planeten-Szenario gewichtet – läuft noch und wird
+nachgetragen, sobald er fertig ist.
 
 ---
 
