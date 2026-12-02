@@ -133,9 +133,17 @@ CANDIDATES = {
                   "depth": 113e-6},
 }
 
-summary = {}
+SUMMARY_PATH = f"{OUT_DIR}/triceratops_summary.json"
+try:
+    with open(SUMMARY_PATH) as f:
+        summary = json.load(f)
+except FileNotFoundError:
+    summary = {}
 
 for tic_id, p in CANDIDATES.items():
+    if summary.get(tic_id, {}).get("status") == "ok":
+        print(f"\n=== TIC {tic_id} === bereits erfolgreich berechnet, uebersprungen.", flush=True)
+        continue
     print(f"\n=== TIC {tic_id} ===", flush=True)
     period, t0, duration, depth = p["period"], p["t0"], p["duration"], p["depth"]
 
@@ -183,7 +191,7 @@ for tic_id, p in CANDIDATES.items():
         # werden statt dessen als Attribute auf dem target-Objekt abgelegt.
         target.calc_probs(
             time=time_days, flux_0=flux_window, flux_err_0=flux_err,
-            P_orb=period, N=40_000, parallel=False, verbose=1,
+            P_orb=period, N=5_000, parallel=False, verbose=1,
         )
         probs_df, fpp, nfpp = target.probs, target.FPP, target.NFPP
         print(f"  FPP = {fpp:.4f}, NFPP = {nfpp:.4f}", flush=True)
@@ -199,7 +207,9 @@ for tic_id, p in CANDIDATES.items():
         print(f"  FEHLER bei calc_probs: {e}", flush=True)
         summary[tic_id] = {"status": f"error: {e}"}
 
-with open(f"{OUT_DIR}/triceratops_summary.json", "w") as f:
-    json.dump(summary, f, indent=2)
+    # sofort speichern (checkpoint), damit ein Abbruch/Neustart nicht den
+    # bereits fertigen Kandidaten verliert
+    with open(SUMMARY_PATH, "w") as f:
+        json.dump(summary, f, indent=2)
 
 print("\nFertig. Zusammenfassung: results/vetting/triceratops_summary.json")

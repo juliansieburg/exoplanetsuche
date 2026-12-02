@@ -1,0 +1,18 @@
+{
+  "349376399": {
+    "period_original": 2.9237507529150246,
+    "sde_original": 9.96015984596216,
+    "sde_inverted_global_max": 8.350172836094684,
+    "period_inverted_global_max": 0.9808039018620007,
+    "sde_inverted_at_original_period": -0.6017934264922898,
+    "signal_disappears_when_inverted": true
+  },
+  "306472525": {
+    "period_original": 5.093195695463917,
+    "sde_original": 9.925464027387473,
+    "sde_inverted_global_max": 9.14004140798735,
+    "period_inverted_global_max": 2.8790582890862924,
+    "sde_inverted_at_original_period": -0.4395050028241288,
+    "signal_disappears_when_inverted": true
+  }
+}
